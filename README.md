@@ -34,10 +34,10 @@ Rules:
 
 ## Putting it online (GitHub Pages, free)
 
-1. On github.com, create a **public** repository named exactly `omeepatel04.github.io`.
+1. On github.com, create a **public** repository named `quest-log`.
 2. Click **Add file → Upload files**, drag in all five files, and click **Commit changes**.
 3. Go to **Settings → Pages**. Under "Build and deployment", set Source to **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
-4. After a minute or two, the site is live at https://omeepatel04.github.io.
+4. After a minute or two, the site is live at https://omeepatel.dev. The site uses a custom domain: the repo's Pages settings hold it, and Cloudflare DNS points to GitHub (four A records for omeepatel.dev, a CNAME for www, all set to DNS only).
 
 To log something later from your phone or laptop: open `quest.json` on github.com, click the pencil icon, add your line, and click **Commit changes**. The site updates itself within about a minute.
 

@@ -28,7 +28,7 @@ function el(tag, attrs = {}, ...children) {
 function safeUrl(url) {
   try {
     const u = new URL(url);
-    return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
+    return ["https:", "http:", "mailto:"].includes(u.protocol) ? u.href : null;
   } catch {
     return null;
   }

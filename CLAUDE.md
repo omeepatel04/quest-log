@@ -1,6 +1,6 @@
 # Quest log: brief for Claude Code
 
-Om Patel's gamified portfolio, live at https://omeepatel04.github.io. A static site that computes XP, levels, stats and quest progress from one data file. Om is a York University CS student relearning the stack. Claude writes the code; Om reviews every change.
+Om Patel's gamified portfolio, live at https://omeepatel.dev. A static site that computes XP, levels, stats and quest progress from one data file. Om is a York University CS student relearning the stack. Claude writes the code; Om reviews every change.
 
 ## How to work with Om
 - Before each change, say in one or two plain sentences what you'll do and why.
@@ -23,7 +23,7 @@ Om Patel's gamified portfolio, live at https://omeepatel04.github.io. A static s
 
 Event types: `dsa` (name, difficulty), `application` (company, role, track), `interview` (company, round), `offer` (company), `outreach` (to, about), `gym` (workout), `run` (km), `ship` (id, title, xp), `achievement` (title, xp). Dates: `YYYY-MM-DD` for season events; past achievements may use `YYYY` or `YYYY-MM`.
 
-## Next task (Jan 1, 2027): Notion as a headless CMS
+## Next task: Notion as a headless CMS
 Goal: Om adds a row in a Notion database from his phone, and the site updates without him touching JSON.
 
 1. **Notion database "Quest Log"** with properties matching the event fields: Title (title), Date (date), Type (select: dsa, application, interview, offer, outreach, gym, run, ship), Difficulty (select), Company, Role, Track (select: summer-2027, campus, research, new-grad), Round, To, About, Workout (text), Km (number), XP (number), Ship ID (text).
