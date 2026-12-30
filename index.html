@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Om Patel's quest log</title>
+  <meta name="description" content="Om Patel, Computer Science at York University. A live log of problems solved, applications sent, training and projects shipped.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%23b3261e%22 stroke-width=%223%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="sheet" aria-busy="true">
+    <header class="head">
+      <h1 id="name">Quest log</h1>
+      <p id="summary" class="summary"></p>
+      <p id="links" class="links"></p>
+    </header>
+
+    <section class="level" aria-labelledby="level-h">
+      <h2 id="level-h" class="visually-hidden">Level</h2>
+      <div id="stamp" class="stamp" aria-hidden="true"></div>
+      <div class="level-text">
+        <p id="xp-line" class="xp-line"></p>
+        <p id="xp-bar" class="xp-bar" aria-hidden="true"></p>
+        <p id="season-line" class="season-line"></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="stats-h">
+      <h2 id="stats-h">This season so far</h2>
+      <table class="ledger" id="stats"></table>
+    </section>
+
+    <section aria-labelledby="quests-h">
+      <h2 id="quests-h">Active quests</h2>
+      <ol class="quests" id="quests"></ol>
+    </section>
+
+    <section aria-labelledby="log-h">
+      <h2 id="log-h">Log</h2>
+      <p class="note">Newest first. Each line earns the XP shown on the right.</p>
+      <table class="ledger log" id="log"></table>
+    </section>
+
+    <section aria-labelledby="projects-h">
+      <h2 id="projects-h">Projects</h2>
+      <div id="projects" class="projects"></div>
+    </section>
+
+    <section aria-labelledby="rules-h">
+      <h2 id="rules-h">How XP is earned</h2>
+      <table class="ledger" id="rules"></table>
+    </section>
+
+    <footer class="foot">
+      <p id="updated"></p>
+    </footer>
+  </main>
+  <noscript><p class="noscript">This page builds itself from a data file with JavaScript. Turn JavaScript on to see the log.</p></noscript>
+</body>
+</html>

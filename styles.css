@@ -1,0 +1,175 @@
+/* Quest log: a line-printer printout on green-bar continuous paper. */
+
+:root {
+  --desk: #c9d0c2;        /* surface the printout lies on */
+  --paper: #f7f9f2;       /* fanfold paper, slightly cool white */
+  --band: #dcead6;        /* the green bar that marks every other ledger row */
+  --ink: #1f2a44;         /* blue-black ribbon ink */
+  --ink-faded: #56607a;   /* a tired ribbon, for secondary text */
+  --stamp: #b3261e;       /* the one loud colour: the level stamp */
+  --hole: #b9c2b3;        /* pin-feed holes */
+  --line: 1.5rem;         /* one printed line; everything snaps to it */
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.9375rem;
+  line-height: var(--line);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sheet {
+  position: relative;
+  max-width: 54rem;
+  margin: 2rem auto;
+  padding: calc(var(--line) * 2) 4.5rem calc(var(--line) * 3);
+  background: var(--paper);
+  box-shadow: 0 1px 0 #aab3a3, 0 12px 28px -18px rgba(31, 42, 68, 0.45);
+}
+
+/* Tractor-feed strips with pin holes, separated from the page by a perforation. */
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2.25rem;
+  background-image: radial-gradient(circle at 50% 50%, var(--hole) 0 0.3rem, transparent 0.32rem);
+  background-size: 100% 2rem;
+  background-position: 0 0.5rem;
+}
+.sheet::before { left: 0; border-right: 1px dashed var(--hole); }
+.sheet::after { right: 0; border-left: 1px dashed var(--hole); }
+
+h1, h2, p { margin: 0; }
+
+h1 {
+  font-size: 2rem;
+  line-height: calc(var(--line) * 2);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-top: calc(var(--line) * 2);
+  margin-bottom: calc(var(--line) * 0.5);
+  padding-bottom: calc(var(--line) * 0.25);
+  border-bottom: 2px solid var(--ink);
+}
+
+.summary { max-width: 60ch; margin-top: calc(var(--line) * 0.5); }
+.links { margin-top: calc(var(--line) * 0.5); }
+.links a + a { margin-left: 1.5ch; }
+
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.note { color: var(--ink-faded); margin-bottom: calc(var(--line) * 0.5); }
+
+/* Level block: the stamp is the page's single bold gesture. */
+.level {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: calc(var(--line) * 2);
+}
+
+.stamp {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 8.5rem;
+  height: 8.5rem;
+  border: 3px solid var(--stamp);
+  outline: 1px solid var(--stamp);
+  outline-offset: 4px;
+  border-radius: 50%;
+  color: var(--stamp);
+  transform: rotate(-8deg);
+  text-align: center;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+.stamp .word { display: block; font-size: 0.75rem; line-height: 1rem; font-weight: 700; letter-spacing: 0.3em; }
+.stamp .num { display: block; font-size: 3.25rem; line-height: 3.5rem; font-weight: 700; }
+
+.xp-line { font-size: 1.25rem; font-weight: 700; }
+.level-text { min-width: 0; }
+.xp-bar { white-space: pre; overflow: hidden; }
+.season-line { color: var(--ink-faded); }
+
+/* Ledger tables: green bars every other row, the way the paper intended. */
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ledger tr:nth-child(odd) { background: var(--band); }
+.ledger td, .ledger th {
+  padding: 0 0.75ch;
+  vertical-align: top;
+  text-align: left;
+  font-weight: 400;
+}
+.ledger .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ledger .date { white-space: nowrap; color: var(--ink-faded); width: 11ch; }
+.ledger .xp { text-align: right; white-space: nowrap; width: 9ch; }
+.ledger .empty { color: var(--ink-faded); font-style: italic; }
+
+/* Quests: an ASCII progress bar, because a printer can't draw anything else. */
+.quests { list-style: none; margin: 0; padding: 0; counter-reset: q; }
+.quests li { padding: 0 0.75ch; }
+.quests li:nth-child(odd) { background: var(--band); }
+.quests .q-title { font-weight: 500; }
+.quests .q-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2ch; }
+.quests .bar { white-space: pre; }
+.quests .due { color: var(--ink-faded); }
+.quests .done { color: var(--stamp); font-weight: 700; }
+
+/* Projects: plain printed entries, no cards. */
+.project { padding: calc(var(--line) * 0.5) 0; border-bottom: 1px dashed var(--hole); }
+.project:last-child { border-bottom: 0; }
+.project h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+.project .when { color: var(--ink-faded); }
+.project .status-building { color: var(--stamp); font-weight: 700; }
+.project p { max-width: 68ch; }
+.project .stack { color: var(--ink-faded); }
+
+.foot { margin-top: calc(var(--line) * 2); color: var(--ink-faded); }
+
+.error { color: var(--stamp); font-weight: 700; }
+.noscript { max-width: 40rem; margin: 2rem auto; padding: 1rem; background: var(--paper); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .sheet { margin: 0; padding: var(--line) 1rem calc(var(--line) * 2); box-shadow: none; }
+  .sheet::before, .sheet::after { display: none; }
+  h1 { font-size: 1.5rem; line-height: var(--line); }
+  .level { gap: 1.25rem; align-items: flex-start; }
+  .stamp { width: 6rem; height: 6rem; }
+  .stamp .num { font-size: 2.25rem; line-height: 2.5rem; }
+  .ledger .date { width: auto; }
+  /* Log rows stack on phones: date and XP on one line, the entry below. */
+  .log tr { display: grid; grid-template-columns: 1fr auto; }
+  .log td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .quests .q-meta { display: block; }
+  .quests .due { display: block; }
+}
+
+@media print {
+  body { background: #fff; }
+  .sheet { margin: 0; box-shadow: none; max-width: none; }
+}

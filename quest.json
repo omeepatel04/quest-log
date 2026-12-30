@@ -1,0 +1,198 @@
+{
+  "updated": "2026-12-29",
+  "profile": {
+    "name": "Om Patel",
+    "summary": "Computer Science at York University, Toronto. Working toward a software or ML engineering role. Every number on this page is computed from the logged events below.",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/omeepatel04"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ompatel4306"
+      }
+    ]
+  },
+  "season": {
+    "name": "Season 1",
+    "start": "2026-12-20",
+    "end": "2027-08-01",
+    "goal": "Ready for new-grad software and ML applications by August 1, 2027."
+  },
+  "xp_rules": {
+    "dsa": {
+      "easy": 10,
+      "medium": 20,
+      "hard": 40
+    },
+    "application": 5,
+    "interview": 25,
+    "offer": 500,
+    "outreach": 3,
+    "gym": 5,
+    "run_per_km": 2
+  },
+  "quests": [
+    {
+      "title": "Finish NeetCode 150",
+      "metric": "dsa",
+      "target": 150,
+      "due": "2027-04-30"
+    },
+    {
+      "title": "Send 120 Summer 2027 applications",
+      "metric": "applications_summer_2027",
+      "target": 120,
+      "due": "2027-04-30"
+    },
+    {
+      "title": "Ship the TTC Countdown Report Card v1",
+      "metric": "ship:ttc-v1",
+      "target": 1,
+      "due": "2027-02-28"
+    },
+    {
+      "title": "Log 75 gym sessions",
+      "metric": "gym",
+      "target": 75,
+      "due": "2027-04-30"
+    },
+    {
+      "title": "Run 10 km in one go",
+      "metric": "longest_run_km",
+      "target": 10,
+      "due": "2027-04-30"
+    }
+  ],
+  "events": [
+    {
+      "date": "2023-08",
+      "type": "achievement",
+      "title": "Backend developer intern at INFOLABZ, Ahmedabad: REST APIs and admin panels in Python and Django",
+      "xp": 150
+    },
+    {
+      "date": "2024-08",
+      "type": "achievement",
+      "title": "Machine learning intern at INFOLABZ, Ahmedabad: ML pipelines and predictive models with scikit-learn",
+      "xp": 150
+    },
+    {
+      "date": "2025",
+      "type": "achievement",
+      "title": "Rank 27 in the DDCET entrance exam",
+      "xp": 100
+    },
+    {
+      "date": "2025-06",
+      "type": "achievement",
+      "title": "Diploma in Computer Engineering, Government Polytechnic Ahmedabad, 9.27/10 CPI",
+      "xp": 100
+    },
+    {
+      "date": "2025-07",
+      "type": "achievement",
+      "title": "Started as a Google Student Ambassador, running campus workshops on Gemini and NotebookLM",
+      "xp": 100
+    },
+    {
+      "date": "2026",
+      "type": "achievement",
+      "title": "Gram Meter named a national finalist at SquareHacks 2026, IIT Delhi",
+      "xp": 200
+    },
+    {
+      "date": "2026",
+      "type": "achievement",
+      "title": "Nominated Top Google Student Ambassador in India, with a funded invitation to Google I/O",
+      "xp": 150
+    },
+    {
+      "date": "2026",
+      "type": "achievement",
+      "title": "Won the Global Solve-a-thon at Google I/O",
+      "xp": 200
+    },
+    {
+      "date": "2026-09",
+      "type": "achievement",
+      "title": "Moved to Toronto and started a BSc (Honours) in Computer Science at York University",
+      "xp": 100
+    },
+    {
+      "date": "2026-12-02",
+      "type": "application",
+      "track": "campus",
+      "company": "GDG on Campus York University",
+      "role": "Build Track Project Lead"
+    }
+  ],
+  "projects": [
+    {
+      "name": "TTC Countdown Report Card",
+      "status": "building",
+      "when": "v1 due Feb 2027",
+      "summary": "Grades the TTC's live bus countdowns. A collector logs every predicted and actual arrival on York commuter routes, and the site publishes how often following the countdown actually gets you on the bus.",
+      "stack": [
+        "Python",
+        "Polars",
+        "DuckDB",
+        "FastAPI",
+        "Docker"
+      ]
+    },
+    {
+      "name": "Gram Meter, the Rural Energy OS",
+      "status": "shipped",
+      "when": "Jan 2026",
+      "summary": "Offline-first AI system for rural electrical grids, built with Takshil Patel. Acoustic signal processing predicts motor failures; voice commands work in local languages. National finalist at SquareHacks 2026.",
+      "stack": [
+        "Python",
+        "Signal processing",
+        "Speech NLP"
+      ]
+    },
+    {
+      "name": "BeejRakshak",
+      "status": "shipped",
+      "when": "",
+      "summary": "AgriTech platform: XGBoost forecasts of mandi crop prices, Sentinel-1 radar monitoring of soil moisture and floods, government scheme matching, and generated crop-insurance claim PDFs.",
+      "stack": [
+        "Python",
+        "XGBoost",
+        "Sentinel-1 SAR"
+      ]
+    },
+    {
+      "name": "Git Vis",
+      "status": "shipped",
+      "when": "Nov 2025",
+      "summary": "Draws a repository's commits, branches and merges as an interactive graph that updates in real time.",
+      "stack": [
+        "C++",
+        "React Flow"
+      ]
+    },
+    {
+      "name": "Virtual File System Simulator",
+      "status": "shipped",
+      "when": "Nov 2025",
+      "summary": "A file system in C++17 with nested directories, saving to a binary file, and recursive memory cleanup.",
+      "stack": [
+        "C++17"
+      ]
+    },
+    {
+      "name": "Daily Contest Reminder Bot",
+      "status": "shipped",
+      "when": "",
+      "summary": "Serverless bot that emails upcoming programming contests and a daily NeetCode problem, run on a schedule by GitHub Actions.",
+      "stack": [
+        "Python",
+        "GitHub Actions",
+        "SendGrid"
+      ]
+    }
+  ]
+}
